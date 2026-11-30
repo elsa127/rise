@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameProgress="*uid://dnwmdlek21m5e"
+SkinManager="*uid://cfvie74273fau"
 
 [display]
 

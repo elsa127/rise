@@ -26,10 +26,12 @@
 [ext_resource type="Script" uid="uid://boyn1mrht2c5f" path="res://script/finish_line.gd" id="22_ascbv"]
 [ext_resource type="Script" uid="uid://bi7jhd4vi5x3n" path="res://script/ice_lava.gd" id="24_6oimd"]
 [ext_resource type="Texture2D" uid="uid://cxuye3gwddxdx" path="res://asset/asset_finish/finish_red.png" id="24_wa4jx"]
-[ext_resource type="AudioStream" uid="uid://kvtby2anmygr" path="res://asset_musik/Ice_Cracking.mp3" id="26_05egf"]
+[ext_resource type="AudioStream" uid="uid://kvtby2anmygr" path="res://asset/asset_musik/Ice_Cracking.mp3" id="26_05egf"]
 [ext_resource type="Texture2D" uid="uid://dx1ipc1147u23" path="res://asset/asset_bg/fire.png" id="26_aav14"]
 [ext_resource type="Script" uid="uid://df1c2nvesoptv" path="res://script/ice_sfx.gd" id="27_crv4t"]
-[ext_resource type="AudioStream" uid="uid://bv8ac8yca8gqd" path="res://asset_musik/them1.MP3" id="28_x5pvx"]
+[ext_resource type="AudioStream" uid="uid://bv8ac8yca8gqd" path="res://asset/asset_musik/them1.MP3" id="28_x5pvx"]
+[ext_resource type="AudioStream" uid="uid://dxxpguy24j1fw" path="res://asset/asset_musik/win_sound.mp3" id="31_rwoqf"]
+[ext_resource type="AudioStream" uid="uid://b2ba57bjsflfr" path="res://asset/asset_musik/game_over.mp3" id="32_nxrem"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xepy2"]
 size = Vector2(391, 9.000015)
@@ -495,8 +497,6 @@ scale = Vector2(0.2, 0.2)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=483376191]
 
-[node name="GameOverUI" parent="HUD" unique_id=403229162 instance=ExtResource("22_7gv5k")]
-
 [node name="DiamondBG" type="Panel" parent="HUD" unique_id=503202918]
 offset_left = 1441.0
 offset_top = 86.0
@@ -593,6 +593,9 @@ offset_bottom = 215.0
 texture_normal = ExtResource("11_cerx1")
 ignore_texture_size = true
 stretch_mode = 0
+
+[node name="GameOverUI" parent="HUD" unique_id=403229162 instance=ExtResource("22_7gv5k")]
+visible = false
 
 [node name="PauseMenu" type="Control" parent="HUD" unique_id=293219213]
 process_mode = 3
@@ -774,3 +777,9 @@ script = ExtResource("27_crv4t")
 stream = ExtResource("28_x5pvx")
 volume_db = -20.096
 autoplay = true
+
+[node name="WinSFX" type="AudioStreamPlayer" parent="." unique_id=1273202812]
+stream = ExtResource("31_rwoqf")
+
+[node name="GameOverSFX" type="AudioStreamPlayer" parent="." unique_id=844298366]
+stream = ExtResource("32_nxrem")

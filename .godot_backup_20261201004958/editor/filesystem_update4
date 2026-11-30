@@ -1,0 +1,6 @@
+res://scene/level_select.tscn
+res://scene/MainMenu.tscn
+res://script/level_1.gd
+res://script/level_select.gd
+res://script/main_menu.gd
+res://script/player_nara.gd

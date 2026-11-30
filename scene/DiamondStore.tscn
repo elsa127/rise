@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://cigj5l4txxg6h"]
+
+[ext_resource type="Script" uid="uid://dji1l6jp21bwp" path="res://script/diamond_store.gd" id="1_4bfr7"]
+[ext_resource type="Texture2D" uid="uid://d0wgr0segymq4" path="res://asset/asset_board/diamond_store.png" id="1_yksia"]
+[ext_resource type="Texture2D" uid="uid://lghhaaw7uw01" path="res://asset/asset_icon/diamond.png" id="2_70jt6"]
+[ext_resource type="Texture2D" uid="uid://btk5weuxpeks1" path="res://asset/asset_btn/Creamy Golden BUY Game Button.png" id="3_d7ct7"]
+[ext_resource type="Texture2D" uid="uid://xihfeiodhspv" path="res://asset/asset_btn/close.png" id="4_d7ct7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xepy2"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(1, 0.9607843, 0.8980392, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.7882353, 0.6431373, 0.46666667, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.4745098, 0.32941177, 0.21176471, 0.4)
+shadow_offset = Vector2(0, 6)
+
+[node name="DiamondStore" type="Control" unique_id=1741131501]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_4bfr7")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=631321638]
+layout_mode = 0
+offset_right = 1915.0
+offset_bottom = 1084.0
+color = Color(0, 0, 0, 0.35686275)
+
+[node name="StorePanel" type="TextureRect" parent="Overlay" unique_id=296172314]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 71.0
+offset_right = 1781.0
+offset_bottom = 1012.0
+texture = ExtResource("1_yksia")
+
+[node name="CardsArea" type="MarginContainer" parent="Overlay/StorePanel" unique_id=49792608]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 235.0
+offset_right = 1548.0
+offset_bottom = 845.0
+
+[node name="CardsContainer" type="HBoxContainer" parent="Overlay/StorePanel/CardsArea" unique_id=1364904696]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="DiamondCard1" type="PanelContainer" parent="Overlay/StorePanel/CardsArea/CardsContainer" unique_id=1589748325]
+custom_minimum_size = Vector2(280, 340)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_xepy2")
+
+[node name="CardContent" type="VBoxContainer" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard1" unique_id=154846109]
+layout_mode = 2
+
+[node name="PackNameLabel" type="Label" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard1/CardContent" unique_id=1863523969]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16445974, 0.16445976, 0.16445974, 1)
+theme_override_font_sizes/font_size = 37
+text = "SMALL PACK"
+horizontal_alignment = 1
+
+[node name="DiamondIcon" type="TextureRect" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard1/CardContent" unique_id=1432397591]
+custom_minimum_size = Vector2(115, 200)
+layout_mode = 2
+texture = ExtResource("2_70jt6")
+expand_mode = 1
+
+[node name="DiamondAmountLabel" type="Label" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard1/CardContent" unique_id=195295339]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 37
+text = "10 diamond"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BuyButton" type="TextureButton" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard1/CardContent" unique_id=628883177]
+custom_minimum_size = Vector2(160, 125)
+layout_mode = 2
+texture_normal = ExtResource("3_d7ct7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="DiamondCard2" type="PanelContainer" parent="Overlay/StorePanel/CardsArea/CardsContainer" unique_id=138954211]
+custom_minimum_size = Vector2(280, 340)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_xepy2")
+
+[node name="CardContent" type="VBoxContainer" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard2" unique_id=1625547008]
+layout_mode = 2
+
+[node name="PackNameLabel" type="Label" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard2/CardContent" unique_id=1887426956]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16445974, 0.16445976, 0.16445974, 1)
+theme_override_font_sizes/font_size = 37
+text = "MEDIUM PACK"
+horizontal_alignment = 1
+
+[node name="DiamondIcon" type="TextureRect" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard2/CardContent" unique_id=964941048]
+custom_minimum_size = Vector2(115, 200)
+layout_mode = 2
+texture = ExtResource("2_70jt6")
+expand_mode = 1
+
+[node name="DiamondAmountLabel" type="Label" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard2/CardContent" unique_id=470713435]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 37
+text = "25 diamond"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BuyButton" type="TextureButton" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard2/CardContent" unique_id=846179995]
+custom_minimum_size = Vector2(160, 125)
+layout_mode = 2
+texture_normal = ExtResource("3_d7ct7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="DiamondCard3" type="PanelContainer" parent="Overlay/StorePanel/CardsArea/CardsContainer" unique_id=1044229413]
+custom_minimum_size = Vector2(280, 340)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_xepy2")
+
+[node name="CardContent" type="VBoxContainer" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard3" unique_id=111017092]
+layout_mode = 2
+
+[node name="PackNameLabel" type="Label" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard3/CardContent" unique_id=379462242]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16445974, 0.16445976, 0.16445974, 1)
+theme_override_font_sizes/font_size = 37
+text = "BIG PACK"
+horizontal_alignment = 1
+
+[node name="DiamondIcon" type="TextureRect" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard3/CardContent" unique_id=2004160952]
+custom_minimum_size = Vector2(115, 200)
+layout_mode = 2
+texture = ExtResource("2_70jt6")
+expand_mode = 1
+
+[node name="DiamondAmountLabel" type="Label" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard3/CardContent" unique_id=53378891]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 37
+text = "100 diamond"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BuyButton" type="TextureButton" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard3/CardContent" unique_id=988144645]
+custom_minimum_size = Vector2(160, 125)
+layout_mode = 2
+texture_normal = ExtResource("3_d7ct7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="DiamondCard4" type="PanelContainer" parent="Overlay/StorePanel/CardsArea/CardsContainer" unique_id=96619668]
+custom_minimum_size = Vector2(280, 340)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_xepy2")
+
+[node name="CardContent" type="VBoxContainer" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard4" unique_id=1941737246]
+layout_mode = 2
+
+[node name="PackNameLabel" type="Label" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard4/CardContent" unique_id=856842502]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16445974, 0.16445976, 0.16445974, 1)
+theme_override_font_sizes/font_size = 37
+text = "ULTRA PACK"
+horizontal_alignment = 1
+
+[node name="DiamondIcon" type="TextureRect" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard4/CardContent" unique_id=1667059430]
+custom_minimum_size = Vector2(115, 200)
+layout_mode = 2
+texture = ExtResource("2_70jt6")
+expand_mode = 1
+
+[node name="DiamondAmountLabel" type="Label" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard4/CardContent" unique_id=243620103]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 37
+text = "200 diamond"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BuyButton" type="TextureButton" parent="Overlay/StorePanel/CardsArea/CardsContainer/DiamondCard4/CardContent" unique_id=1076346320]
+custom_minimum_size = Vector2(160, 125)
+layout_mode = 2
+texture_normal = ExtResource("3_d7ct7")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="CloseButton" type="TextureButton" parent="." unique_id=267481584]
+layout_mode = 0
+offset_left = 1613.0
+offset_top = 144.0
+offset_right = 1779.0
+offset_bottom = 304.0
+texture_normal = ExtResource("4_d7ct7")
+ignore_texture_size = true
+stretch_mode = 0

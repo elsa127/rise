@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://cqh5w8n3x4p7d"]
+
+[ext_resource type="Texture2D" uid="uid://bfx0r16ke355v" path="res://asset/asset_bg/bg_skin.png" id="1_bg_skin"]
+[ext_resource type="Script" uid="uid://d4fjpt40usc6" path="res://script/skin_selector.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bfoorpexii3qy" path="res://asset/asset_btn/btn_main_menu-1.png" id="3_back_btn"]
+[ext_resource type="Texture2D" uid="uid://lghhaaw7uw01" path="res://asset/asset_icon/diamond.png" id="4_diamond_icon"]
+[ext_resource type="Texture2D" uid="uid://d03i7kk8tfrj2" path="res://asset/asset_btn/plus.png" id="4_fvrid"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xepy2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j73n7"]
+bg_color = Color(0, 0, 0, 0.61960787)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_preview_panel"]
+bg_color = Color(0.9843137, 0.9372549, 0.8509804, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.96862745, 0.8784314, 0.68235296, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+
+[node name="SkinSelector" type="Control" unique_id=1989686523]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1984600633]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_bg_skin")
+expand_mode = 1
+
+[node name="MainContainer" type="MarginContainer" parent="." unique_id=686180224]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer" unique_id=205261027]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TopBar" type="HBoxContainer" parent="MainContainer/VBoxContainer" unique_id=1737623014]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="MainContainer/VBoxContainer/TopBar" unique_id=2003603242]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.9607843, 0.8980392, 1)
+theme_override_colors/font_shadow_color = Color(0.4745098, 0.32941177, 0.21176471, 0.4)
+theme_override_colors/font_outline_color = Color(0.7882353, 0.6431373, 0.46666667, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 63
+text = "SKIN SELECTOR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DiamondDisplay" type="HBoxContainer" parent="MainContainer/VBoxContainer/TopBar" unique_id=776583994]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="DiamondBG" type="Panel" parent="MainContainer/VBoxContainer/TopBar/DiamondDisplay" unique_id=2093669600]
+material = SubResource("CanvasItemMaterial_xepy2")
+custom_minimum_size = Vector2(130, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j73n7")
+
+[node name="DiamondIcon" type="TextureRect" parent="MainContainer/VBoxContainer/TopBar/DiamondDisplay/DiamondBG" unique_id=942759449]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+offset_left = 4.0
+offset_top = -3.0
+offset_right = 44.0
+offset_bottom = 64.0
+texture = ExtResource("4_diamond_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DiamondCountLabel" type="Label" parent="MainContainer/VBoxContainer/TopBar/DiamondDisplay/DiamondBG" unique_id=1189575031]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 48.0
+offset_top = 6.0
+offset_right = 114.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_font_sizes/font_size = 36
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DiamondStoreButton" type="TextureButton" parent="MainContainer/VBoxContainer/TopBar/DiamondDisplay" unique_id=1656343191]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_fvrid")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ContentContainer" type="HBoxContainer" parent="MainContainer/VBoxContainer" unique_id=653274754]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="SkinsGridContainer" type="GridContainer" parent="MainContainer/VBoxContainer/ContentContainer" unique_id=174084783]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="PreviewPanel" type="Panel" parent="MainContainer/VBoxContainer/ContentContainer" unique_id=1942593687]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_preview_panel")
+
+[node name="PreviewContainer" type="MarginContainer" parent="MainContainer/VBoxContainer/ContentContainer/PreviewPanel" unique_id=43806044]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/VBoxContainer/ContentContainer/PreviewPanel/PreviewContainer" unique_id=1063250007]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="PreviewLabel" type="Label" parent="MainContainer/VBoxContainer/ContentContainer/PreviewPanel/PreviewContainer/VBoxContainer" unique_id=1423418536]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0431373, 0.0588235, 0.0823529, 1)
+theme_override_font_sizes/font_size = 32
+text = "PREVIEW"
+horizontal_alignment = 1
+
+[node name="PreviewSprite" type="TextureRect" parent="MainContainer/VBoxContainer/ContentContainer/PreviewPanel/PreviewContainer/VBoxContainer" unique_id=1505797847]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkinNameLabel" type="Label" parent="MainContainer/VBoxContainer/ContentContainer/PreviewPanel/PreviewContainer/VBoxContainer" unique_id=1153242663]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0431373, 0.0588235, 0.0823529, 1)
+theme_override_font_sizes/font_size = 28
+text = "Select a Skin"
+horizontal_alignment = 1
+
+[node name="SkinStatusLabel" type="Label" parent="MainContainer/VBoxContainer/ContentContainer/PreviewPanel/PreviewContainer/VBoxContainer" unique_id=2126014272]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.6, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ActionButton" type="Button" parent="MainContainer/VBoxContainer/ContentContainer/PreviewPanel/PreviewContainer/VBoxContainer" unique_id=1723870255]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0431373, 0.0588235, 0.0823529, 1)
+theme_override_font_sizes/font_size = 24
+text = "Select a Skin"
+flat = true
+
+[node name="BottomBar" type="HBoxContainer" parent="MainContainer/VBoxContainer" unique_id=1745080760]
+layout_mode = 2
+alignment = 1
+
+[node name="BackButton" type="TextureButton" parent="MainContainer/VBoxContainer/BottomBar" unique_id=576389911]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 100)
+layout_mode = 2
+texture_normal = ExtResource("3_back_btn")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="PurchaseConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=1280452947]
+unique_name_in_owner = true
+title = "Purchase Skin"
+initial_position = 2
+size = Vector2i(500, 200)
+ok_button_text = "Purchase"
+dialog_text = "Do you want to purchase this skin?"
+
+[node name="MessageDialog" type="AcceptDialog" parent="." unique_id=436008461]
+unique_name_in_owner = true
+title = "Skin System"
+initial_position = 2
+size = Vector2i(400, 150)
+dialog_text = "Message"

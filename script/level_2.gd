@@ -38,6 +38,16 @@ const LEVEL_SELECT_PATH: String = "res://scene/level_select.tscn"
 @onready var game_over_ui = $HUD/GameOverUI
 
 
+
+# =====================================================
+# AUDIO LEVEL
+# =====================================================
+
+@onready var bg_music = _find_audio_player("BGMusic")
+@onready var win_sfx = _find_audio_player("WinSFX")
+@onready var game_over_sfx = _find_audio_player("GameOverSFX")
+
+
 # =====================================================
 # DIAMOND
 # =====================================================
@@ -61,10 +71,9 @@ const DAMAGE_COOLDOWN: float = 1.0
 # TIMER LEVEL 2
 # =====================================================
 
-# Level 2 lebih panjang,
-# jadi waktunya ditambah dari 60 menjadi 90 detik.
-
+# Durasi awal level; dapat diubah dari Inspector.
 const LEVEL_TIME: float = 90.0
+@export var level_duration: float = LEVEL_TIME
 
 var time_left: float = LEVEL_TIME
 var timer_finished: bool = false
@@ -92,6 +101,9 @@ func _ready():
 
 	# Pastikan level tidak masih pause
 	get_tree().paused = false
+	_setup_level_audio()
+	level_complete_ui.process_mode = Node.PROCESS_MODE_ALWAYS
+	game_over_ui.process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 	# -------------------------------------------------
@@ -109,9 +121,8 @@ func _ready():
 
 		if diamond.has_signal("collected"):
 
-			diamond.collected.connect(
-				_on_diamond_collected
-			)
+			if not diamond.collected.is_connected(_on_diamond_collected):
+				diamond.collected.connect(_on_diamond_collected)
 
 
 	update_diamond_ui()
@@ -138,7 +149,7 @@ func _ready():
 	# TIMER
 	# -------------------------------------------------
 
-	time_left = LEVEL_TIME
+	time_left = maxf(level_duration, 1.0)
 
 	timer_finished = false
 
@@ -158,26 +169,22 @@ func _ready():
 	# LEVEL COMPLETE SIGNAL
 	# -------------------------------------------------
 
-	level_complete_ui.next_level_requested.connect(
-		_on_next_level_requested
-	)
+	if not level_complete_ui.next_level_requested.is_connected(_on_next_level_requested):
+		level_complete_ui.next_level_requested.connect(_on_next_level_requested)
 
-	level_complete_ui.main_menu_requested.connect(
-		_on_level_complete_main_menu_requested
-	)
+	if not level_complete_ui.main_menu_requested.is_connected(_on_level_complete_main_menu_requested):
+		level_complete_ui.main_menu_requested.connect(_on_level_complete_main_menu_requested)
 
 
 	# -------------------------------------------------
 	# GAME OVER SIGNAL
 	# -------------------------------------------------
 
-	game_over_ui.retry_requested.connect(
-		_on_retry_requested
-	)
+	if not game_over_ui.retry_requested.is_connected(_on_retry_requested):
+		game_over_ui.retry_requested.connect(_on_retry_requested)
 
-	game_over_ui.main_menu_requested.connect(
-		_on_game_over_main_menu_requested
-	)
+	if not game_over_ui.main_menu_requested.is_connected(_on_game_over_main_menu_requested):
+		game_over_ui.main_menu_requested.connect(_on_game_over_main_menu_requested)
 
 
 	print("============================")
@@ -443,7 +450,7 @@ func get_current_height() -> int:
 func get_elapsed_time_text() -> String:
 
 	var elapsed_time: float = (
-		LEVEL_TIME
+		maxf(level_duration, 1.0)
 		- time_left
 	)
 
@@ -504,6 +511,8 @@ func level_complete():
 
 
 	level_finished = true
+	_save_level_progress()
+	_play_result_audio(win_sfx)
 
 
 	print(
@@ -569,7 +578,7 @@ func instant_game_over():
 
 
 	print(
-		"GAME OVER - NARA TERKENA LAVA LEVEL 2!"
+		"GAME OVER - NARA TERKENA HAZARD LEVEL 2!"
 	)
 
 
@@ -589,6 +598,7 @@ func show_game_over(reason: String):
 
 
 	level_finished = true
+	_play_result_audio(game_over_sfx)
 
 
 	print(
@@ -743,3 +753,73 @@ func _on_game_over_main_menu_requested():
 	change_scene_safely(
 		MAIN_MENU_PATH
 	)
+
+
+# =====================================================
+# AUDIO HELPERS
+# =====================================================
+
+func _find_audio_player(node_name: String):
+	var audio = find_child(node_name, true, false)
+	if audio is AudioStreamPlayer or audio is AudioStreamPlayer2D:
+		return audio
+
+	push_warning("Audio node tidak ditemukan / tipe tidak sesuai: " + node_name)
+	return null
+
+
+func _setup_level_audio() -> void:
+	for audio in [win_sfx, game_over_sfx]:
+		if is_instance_valid(audio):
+			audio.process_mode = Node.PROCESS_MODE_ALWAYS
+			audio.stop()
+			audio.stream_paused = false
+
+	if is_instance_valid(bg_music):
+		bg_music.process_mode = Node.PROCESS_MODE_PAUSABLE
+		if bg_music.stream != null:
+			bg_music.stream_paused = false
+			if not bg_music.playing:
+				bg_music.play()
+		else:
+			push_warning("BGMusic: Stream masih kosong.")
+
+
+func _play_result_audio(result_audio) -> void:
+	if is_instance_valid(bg_music):
+		bg_music.stop()
+
+	for audio in [win_sfx, game_over_sfx]:
+		if is_instance_valid(audio):
+			audio.stop()
+
+	# Hentikan suara langkah saat hasil level muncul.
+	var footsteps = player.find_child("WalkSFX", true, false)
+	if footsteps is AudioStreamPlayer or footsteps is AudioStreamPlayer2D:
+		footsteps.stop()
+
+	if is_instance_valid(result_audio):
+		if result_audio.stream != null:
+			result_audio.stream_paused = false
+			result_audio.play()
+		else:
+			push_warning(str(result_audio.name) + ": Stream masih kosong.")
+
+
+# =====================================================
+# SIMPAN PROGRESS LEVEL 2
+# =====================================================
+
+func _save_level_progress() -> void:
+	var stars: int = 1
+	if total_diamonds > 0:
+		if diamonds_collected >= total_diamonds:
+			stars = 3
+		elif diamonds_collected * 2 >= total_diamonds:
+			stars = 2
+
+	var progress: Node = get_node_or_null("/root/GameProgress")
+	if progress == null or not progress.has_method("complete_level"):
+		push_error("GameProgress belum terpasang sebagai Autoload.")
+		return
+	progress.call("complete_level", 2, diamonds_collected, stars)
