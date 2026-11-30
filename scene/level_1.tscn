@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://guequxw551l" path="res://scene/player_nara.tscn" id="3_c1764"]
 [ext_resource type="Texture2D" uid="uid://6878y3b83sdi" path="res://asset/asset_step/step_normal.png" id="4_ri5j0"]
 [ext_resource type="Texture2D" uid="uid://caaanokuw86l6" path="res://asset/asset_step/step_berduri.png" id="5_1gcq6"]
+[ext_resource type="AudioStream" uid="uid://dde0c3tltmgti" path="res://asset_musik/walk1.MP3" id="6_1fx5s"]
 [ext_resource type="PackedScene" uid="uid://dp3lacu1sjkfp" path="res://scene/Diamond.tscn" id="6_a2j0k"]
 [ext_resource type="Script" uid="uid://b72eganut6xkc" path="res://script/damage_area.gd" id="6_c1764"]
 [ext_resource type="Texture2D" uid="uid://lghhaaw7uw01" path="res://asset/asset_icon/diamond.png" id="7_i3j6g"]
@@ -28,10 +29,11 @@
 [ext_resource type="AudioStream" uid="uid://kvtby2anmygr" path="res://asset_musik/Ice_Cracking.mp3" id="25_1smuy"]
 [ext_resource type="AudioStream" uid="uid://bv8ac8yca8gqd" path="res://asset_musik/them1.MP3" id="25_rr2ul"]
 [ext_resource type="Script" uid="uid://df1c2nvesoptv" path="res://script/ice_sfx.gd" id="26_tr33b"]
-[ext_resource type="AudioStream" uid="uid://dxxpguy24j1fw" path="res://asset_musik/win_sound.mp3" id="29_1fx5s"]
-[ext_resource type="AudioStream" uid="uid://0x1l4jsx1t64" path="res://asset_musik/sound_efect_touch.mp3" id="30_o8euq"]
-[ext_resource type="AudioStream" uid="uid://b2ba57bjsflfr" path="res://asset_musik/game_over.mp3" id="31_acsws"]
-[ext_resource type="AudioStream" uid="uid://bm34pyu2c2ce" path="res://asset_musik/diamonds.MP3" id="32_877j3"]
+[ext_resource type="AudioStream" uid="uid://c0uf4hxqnqxdt" path="res://asset_musik/jump.MP3" id="29_ifjy7"]
+[ext_resource type="AudioStream" uid="uid://bhwx1hiv7rra3" path="res://asset_musik/hurt.MP3" id="30_1fx5s"]
+[ext_resource type="AudioStream" uid="uid://bs06nd7j4j2k8" path="res://asset_musik/lava.mp3" id="31_o8euq"]
+[ext_resource type="AudioStream" uid="uid://dxxpguy24j1fw" path="res://asset_musik/win_sound.mp3" id="33_acsws"]
+[ext_resource type="AudioStream" uid="uid://b2ba57bjsflfr" path="res://asset_musik/game_over.mp3" id="34_877j3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xepy2"]
 size = Vector2(391, 9.000015)
@@ -98,6 +100,15 @@ limit_right = 1920
 limit_bottom = 5180
 limit_smoothed = true
 position_smoothing_enabled = true
+
+[node name="JumpSFX2" type="AudioStreamPlayer" parent="PlayerNara" unique_id=1150334184]
+stream = ExtResource("29_ifjy7")
+
+[node name="HurtSFX2" type="AudioStreamPlayer" parent="PlayerNara" unique_id=1794994053]
+stream = ExtResource("30_1fx5s")
+
+[node name="WalkSFX2" type="AudioStreamPlayer" parent="PlayerNara" unique_id=1157922059]
+stream = ExtResource("6_1fx5s")
 
 [node name="StartPlatform" type="StaticBody2D" parent="." unique_id=501539149]
 
@@ -606,7 +617,6 @@ shape = SubResource("RectangleShape2D_pv86h")
 [node name="IceSFX" type="AudioStreamPlayer" parent="IceLava" unique_id=56412103]
 stream = ExtResource("25_1smuy")
 volume_db = -2.628
-autoplay = true
 script = ExtResource("26_tr33b")
 
 [node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=408131254]
@@ -614,14 +624,11 @@ stream = ExtResource("25_rr2ul")
 volume_db = -20.096
 autoplay = true
 
-[node name="SFXWin" type="AudioStreamPlayer" parent="." unique_id=63316625]
-stream = ExtResource("29_1fx5s")
+[node name="LavaSFX" type="AudioStreamPlayer" parent="." unique_id=197424725]
+stream = ExtResource("31_o8euq")
 
-[node name="SFXTouch" type="AudioStreamPlayer" parent="." unique_id=409602623]
-stream = ExtResource("30_o8euq")
+[node name="WinSFX" type="AudioStreamPlayer" parent="." unique_id=544687679]
+stream = ExtResource("33_acsws")
 
-[node name="SFXGameOver" type="AudioStreamPlayer" parent="." unique_id=209814226]
-stream = ExtResource("31_acsws")
-
-[node name="SFXDiamonds" type="AudioStreamPlayer" parent="." unique_id=1199498144]
-stream = ExtResource("32_877j3")
+[node name="GameOverSFX" type="AudioStreamPlayer" parent="." unique_id=2076622509]
+stream = ExtResource("34_877j3")
