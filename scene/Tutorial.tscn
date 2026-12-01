@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b2nnm6ka6b2a5"]
+
+[ext_resource type="Script" uid="uid://bm8spea06t2k0" path="res://script/tutorial.gd" id="1_7sa14"]
+[ext_resource type="Texture2D" uid="uid://cs0jr2ixjn86r" path="res://asset/asset_board/Panduan Bermain Rise! Escape the Tower.png" id="2_ckkxd"]
+[ext_resource type="Texture2D" uid="uid://c37jdcqbdpobp" path="res://asset/asset_btn/btn_play.png" id="3_4eaws"]
+
+[node name="Tutorial" type="Control" unique_id=1212123033]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_7sa14")
+
+[node name="BG" type="TextureRect" parent="." unique_id=201008356]
+layout_mode = 0
+offset_right = 1921.0
+offset_bottom = 1063.0
+texture = ExtResource("2_ckkxd")
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=1029704313]
+layout_mode = 0
+offset_left = 628.0
+offset_top = 796.0
+offset_right = 1306.0
+offset_bottom = 1003.0
+texture_normal = ExtResource("3_4eaws")
+ignore_texture_size = true
+stretch_mode = 0

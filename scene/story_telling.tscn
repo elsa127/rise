@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dir3brobwo8ai"]
+
+[ext_resource type="Texture2D" uid="uid://cy05onaqnajwn" path="res://asset/asset_board/Papan Cerita Nara Transparan.png" id="1_5tc0r"]
+[ext_resource type="Script" uid="uid://lnqfrlcbqnyc" path="res://script/story_telling.gd" id="1_ydgrn"]
+[ext_resource type="Texture2D" uid="uid://bu7so47vg4ocv" path="res://asset/asset_board/next_button.png" id="2_xxrec"]
+[ext_resource type="Texture2D" uid="uid://dvicmerilayok" path="res://asset/asset_board/skip_button.png" id="3_ydgrn"]
+
+[node name="StoryTelling" type="Control" unique_id=1301911814]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ydgrn")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=1947480315]
+layout_mode = 0
+offset_right = 1926.0
+offset_bottom = 1080.0
+color = Color(0.17254902, 0.17254902, 0.17254902, 0.44313726)
+
+[node name="StoryBoard" type="TextureRect" parent="Overlay" unique_id=1997671451]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 284.0
+offset_right = 1795.0
+offset_bottom = 1140.0
+texture = ExtResource("1_5tc0r")
+expand_mode = 1
+
+[node name="PageLabel" type="Label" parent="Overlay/StoryBoard" unique_id=738200660]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 634.0
+offset_right = 1159.0
+offset_bottom = 735.0
+theme_override_colors/font_color = Color(0.34901962, 0.23529412, 0.16078432, 1)
+theme_override_font_sizes/font_size = 30
+text = "1/3"
+horizontal_alignment = 1
+
+[node name="StoryLabel" type="Label" parent="Overlay/StoryBoard" unique_id=1898835308]
+layout_mode = 0
+offset_left = 585.0
+offset_top = 249.0
+offset_right = 1510.0
+offset_bottom = 512.0
+theme_override_colors/font_color = Color(0.34901962, 0.23529412, 0.16078432, 1)
+theme_override_font_sizes/font_size = 50
+text = "textj"
+
+[node name="TitleLabel" type="Label" parent="Overlay/StoryBoard" unique_id=1705771562]
+layout_mode = 0
+offset_left = 519.0
+offset_top = 99.0
+offset_right = 1430.0
+offset_bottom = 292.0
+theme_override_colors/font_color = Color(0.34901962, 0.23529412, 0.16078432, 1)
+theme_override_font_sizes/font_size = 80
+text = "The Story of Nara"
+horizontal_alignment = 1
+
+[node name="NextButton" type="TextureButton" parent="Overlay/StoryBoard" unique_id=542317629]
+layout_mode = 0
+offset_left = 1372.0
+offset_top = 634.0
+offset_right = 1599.0
+offset_bottom = 732.0
+texture_normal = ExtResource("2_xxrec")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="SkipButton" type="TextureButton" parent="Overlay/StoryBoard" unique_id=411576131]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 608.0
+offset_right = 716.0
+offset_bottom = 706.0
+texture_normal = ExtResource("3_ydgrn")
+ignore_texture_size = true
+stretch_mode = 0

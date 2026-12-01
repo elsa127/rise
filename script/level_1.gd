@@ -7,6 +7,10 @@ extends Node2D
 
 const MAIN_MENU_PATH: String = "res://scene/MainMenu.tscn"
 const LEVEL_SELECT_PATH: String = "res://scene/level_select.tscn"
+@export_file("*.tscn") var intro_scene_path: String = "res://scene/story_telling.tscn"
+@export_file("*.tscn") var tutorial_scene_path: String = "res://scene/tutorial.tscn"
+const INTRO_SAVE_PATH: String = "user://rise_story.cfg"
+var intro_active: bool = false
 
 
 # =====================================================
@@ -191,6 +195,8 @@ func _ready():
 	print("LEVEL 1 DIMULAI")
 	print("============================")
 
+	_show_intro_if_needed()
+
 
 # =====================================================
 # PROCESS
@@ -198,7 +204,7 @@ func _ready():
 
 func _process(delta: float):
 
-	if level_finished:
+	if level_finished or intro_active:
 		return
 
 
@@ -213,7 +219,7 @@ func _process(delta: float):
 
 func _on_diamond_collected():
 
-	if level_finished:
+	if level_finished or intro_active:
 		return
 
 
@@ -257,7 +263,7 @@ func update_diamond_ui():
 
 func take_damage(amount: int = 1):
 
-	if level_finished:
+	if level_finished or intro_active:
 		return
 
 
@@ -506,7 +512,7 @@ func calculate_score() -> int:
 
 func level_complete():
 
-	if level_finished:
+	if level_finished or intro_active:
 		return
 
 
@@ -573,7 +579,7 @@ func level_complete():
 
 func instant_game_over():
 
-	if level_finished:
+	if level_finished or intro_active:
 		return
 
 
@@ -593,7 +599,7 @@ func instant_game_over():
 
 func show_game_over(reason: String):
 
-	if level_finished:
+	if level_finished or intro_active:
 		return
 
 
@@ -823,3 +829,118 @@ func _save_level_progress() -> void:
 		push_error("GameProgress belum terpasang sebagai Autoload.")
 		return
 	progress.call("complete_level", 1, diamonds_collected, stars)
+
+
+# =====================================================
+# STORYTELLING DAN TUTORIAL - HANYA SEKALI
+# =====================================================
+
+func _has_completed_level_one() -> bool:
+	var progress: Node = get_node_or_null("/root/GameProgress")
+	if progress != null:
+		if progress.has_method("get_level_stars"):
+			if int(progress.call("get_level_stars", 1)) > 0:
+				return true
+		if progress.has_method("is_level_unlocked"):
+			if bool(progress.call("is_level_unlocked", 2)):
+				return true
+	return false
+
+
+func _intro_seen(section: String) -> bool:
+	var config := ConfigFile.new()
+	if config.load(INTRO_SAVE_PATH) == OK:
+		return bool(config.get_value(section, "level_1_seen", false))
+	return false
+
+
+func _save_intro_seen(section: String) -> void:
+	var config := ConfigFile.new()
+	config.load(INTRO_SAVE_PATH)
+	config.set_value(section, "level_1_seen", true)
+	var error := config.save(INTRO_SAVE_PATH)
+	if error != OK:
+		push_warning("Gagal menyimpan status " + section + ": " + str(error))
+
+
+func _show_intro_if_needed() -> void:
+	if intro_active:
+		return
+	if _has_completed_level_one():
+		return
+
+	intro_active = true
+	get_tree().paused = true
+	if not _intro_seen("story"):
+		if _open_intro_scene(intro_scene_path, "StoryLayer", "story_completed", "story_failed", _on_story_completed, _on_story_failed):
+			return
+	_show_tutorial_if_needed()
+
+
+func _show_tutorial_if_needed() -> void:
+	if not is_inside_tree() or level_finished:
+		return
+	if _intro_seen("tutorial"):
+		_finish_intro_sequence()
+		return
+
+	get_tree().paused = true
+	if not _open_intro_scene(tutorial_scene_path, "TutorialLayer", "tutorial_finished", "tutorial_failed", _on_tutorial_completed, _on_tutorial_failed):
+		_finish_intro_sequence()
+
+
+func _open_intro_scene(path: String, layer_name: String, completed_signal: String, failed_signal: String, completed_callback: Callable, failed_callback: Callable) -> bool:
+	if not ResourceLoader.exists(path, "PackedScene"):
+		push_warning("Scene intro tidak ditemukan: " + path)
+		return false
+	var packed := load(path) as PackedScene
+	if packed == null:
+		push_warning("Gagal memuat scene: " + path)
+		return false
+	var ui := packed.instantiate()
+	if not ui is Control or not ui.has_signal(completed_signal):
+		push_warning("Root Control atau signal " + completed_signal + " tidak ditemukan: " + path)
+		ui.free()
+		return false
+
+	var layer := CanvasLayer.new()
+	layer.name = layer_name
+	layer.layer = 20
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(layer)
+	ui.process_mode = Node.PROCESS_MODE_ALWAYS
+	ui.connect(completed_signal, completed_callback.bind(layer), CONNECT_ONE_SHOT)
+	if ui.has_signal(failed_signal):
+		ui.connect(failed_signal, failed_callback.bind(layer), CONNECT_ONE_SHOT)
+	layer.add_child(ui)
+	return true
+
+
+func _on_story_completed(layer: CanvasLayer) -> void:
+	_save_intro_seen("story")
+	layer.queue_free()
+	call_deferred("_show_tutorial_if_needed")
+
+
+func _on_story_failed(layer: CanvasLayer) -> void:
+	layer.queue_free()
+	push_warning("Storytelling gagal dimuat; status cerita tidak disimpan.")
+	call_deferred("_show_tutorial_if_needed")
+
+
+func _on_tutorial_completed(layer: CanvasLayer) -> void:
+	_save_intro_seen("tutorial")
+	layer.queue_free()
+	_finish_intro_sequence()
+
+
+func _on_tutorial_failed(layer: CanvasLayer) -> void:
+	layer.queue_free()
+	push_warning("Tutorial gagal dimuat; status tutorial tidak disimpan.")
+	_finish_intro_sequence()
+
+
+func _finish_intro_sequence() -> void:
+	intro_active = false
+	get_tree().paused = false
+	print("INTRO SELESAI - LEVEL 1 DIMULAI")

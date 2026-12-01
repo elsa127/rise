@@ -1,16 +1,19 @@
+
 extends Control
 
 
 # ==========================================
-# SCENE
+# SCENE PATH
 # ==========================================
 
-@export var level_select_scene: PackedScene
+const LEVEL_SELECT_PATH = "res://scene/level_select.tscn"
+const SKIN_SELECTOR_PATH = "res://scene/skin_selector.tscn"
 
 
 # ==========================================
 # AUDIO MENU
 # ==========================================
+
 @onready var menu_music: AudioStreamPlayer = get_node_or_null("MenuMusic")
 
 
@@ -27,69 +30,76 @@ extends Control
 # READY
 # ==========================================
 
-func _ready():
+func _ready() -> void:
 
 	get_tree().paused = false
 
-	# Putar musik menu saat game dibuka
 	if menu_music != null and not menu_music.playing:
 		menu_music.volume_db = -8.0
 		menu_music.play()
 
-	play_button.pressed.connect(
-		_on_play_pressed
-	)
+	if not play_button.pressed.is_connected(_on_play_pressed):
+		play_button.pressed.connect(_on_play_pressed)
 
-	skin_button.pressed.connect(
-		_on_skin_pressed
-	)
+	if not skin_button.pressed.is_connected(_on_skin_pressed):
+		skin_button.pressed.connect(_on_skin_pressed)
 
-	exit_button.pressed.connect(
-		_on_exit_pressed
-	)
+	if not exit_button.pressed.is_connected(_on_exit_pressed):
+		exit_button.pressed.connect(_on_exit_pressed)
 
 
 # ==========================================
 # PLAY
 # ==========================================
 
-func _on_play_pressed():
+func _on_play_pressed() -> void:
 
 	print("PLAY DIPENCET → LEVEL SELECT")
 
-	# Hentikan musik menu sebelum pindah scene
-	if menu_music != null:
-		menu_music.stop()
-
-	if level_select_scene == null:
-
-		print("ERROR: LEVEL SELECT SCENE BELUM DIISI!")
-
-		return
-
-
-	get_tree().change_scene_to_packed(
-		level_select_scene
-	)
+	change_scene(LEVEL_SELECT_PATH)
 
 
 # ==========================================
-# SKIN
+# SKIN STORE
 # ==========================================
 
-func _on_skin_pressed():
+func _on_skin_pressed() -> void:
 
-	print("SKIN DIPENCET")
+	print("SKIN DIPENCET → SKIN SELECTOR")
 
-	# Nanti kita buat halaman Skin
+	change_scene(SKIN_SELECTOR_PATH)
 
 
 # ==========================================
 # EXIT
 # ==========================================
 
-func _on_exit_pressed():
+func _on_exit_pressed() -> void:
 
 	print("EXIT DIPENCET")
 
 	get_tree().quit()
+
+
+# ==========================================
+# CHANGE SCENE
+# ==========================================
+
+func change_scene(path: String) -> void:
+
+	if not ResourceLoader.exists(path):
+		push_error("SCENE TIDAK DITEMUKAN: " + path)
+		return
+
+	get_tree().paused = false
+
+	if menu_music != null:
+		menu_music.stop()
+
+	var error = get_tree().change_scene_to_file(path)
+
+	if error != OK:
+		push_error("GAGAL MEMBUKA SCENE: " + path)
+
+		if menu_music != null:
+			menu_music.play()

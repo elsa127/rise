@@ -1,190 +1,55 @@
+
 extends StaticBody2D
 
+@export var disappear_delay: float = 0.5
+@export var respawn_delay: float = 3.0
 
-# =====================================================
-# NODE
-# =====================================================
+@onready var collision: CollisionShape2D = $CollisionShape2D
+@onready var detection_area: Area2D = $DetectionArea
 
-@onready var sprite: Sprite2D = $Sprite2D
-@onready var main_collision: CollisionShape2D = $CollisionShape2D
-
-@onready var detect_area: Area2D = $DetectArea
-@onready var detect_collision: CollisionShape2D = $DetectArea/CollisionShape2D
-
-@onready var break_timer: Timer = $BreakTimer
+var is_disappearing: bool = false
 
 
-# =====================================================
-# SETTING PLATFORM RAPUH
-# =====================================================
+func _ready() -> void:
 
-# Berapa lama platform masih bertahan setelah diinjak
-@export var break_delay: float = 5.0
-
-# Kekuatan goyang
-@export var shake_strength: float = 2.0
-
-# Lama fade out
-@export var fade_duration: float = 1.0
-
-
-# =====================================================
-# STATUS
-# =====================================================
-
-var activated: bool = false
-var disappearing: bool = false
-
-var original_position: Vector2
-
-
-# =====================================================
-# READY
-# =====================================================
-
-func _ready():
-
-	original_position = position
-
-
-	# Supaya tidak dianggap checkpoint oleh PlayerNara
 	add_to_group("fragile_platform")
 
-
-	# Setting timer otomatis
-	break_timer.wait_time = break_delay
-	break_timer.one_shot = true
-	break_timer.autostart = false
+	if not detection_area.body_entered.is_connected(_on_body_entered):
+		detection_area.body_entered.connect(_on_body_entered)
 
 
-	# Signal DetectArea
-	detect_area.body_entered.connect(
-		_on_detect_area_body_entered
-	)
+func _on_body_entered(body: Node2D) -> void:
 
-
-	# Signal Timer
-	break_timer.timeout.connect(
-		_on_break_timer_timeout
-	)
-
-
-# =====================================================
-# PROCESS
-# =====================================================
-
-func _process(_delta):
-
-	# =================================================
-	# GOYANG SELAMA MENUNGGU 7 DETIK
-	# =================================================
-
-	if activated and not disappearing:
-
-		var shake := sin(
-			Time.get_ticks_msec() * 0.025
-		)
-
-		position.x = (
-			original_position.x
-			+ shake * shake_strength
-		)
-
-
-# =====================================================
-# NARA MENGINJAK PLATFORM
-# =====================================================
-
-func _on_detect_area_body_entered(body):
-
-	# Platform cuma boleh aktif sekali
-	if activated:
+	if is_disappearing:
 		return
 
-
-	# Pastikan yang menginjak Nara
-	if body is CharacterBody2D:
-
-		activated = true
-
-
-		print(
-			"PLATFORM RAPUH TERINJAK!"
-		)
-
-		print(
-			"PLATFORM AKAN HILANG DALAM ",
-			break_delay,
-			" DETIK"
-		)
-
-
-		# Mulai hitung 7 detik
-		break_timer.start()
-
-
-# =====================================================
-# 7 DETIK SELESAI
-# =====================================================
-
-func _on_break_timer_timeout():
-
-	if disappearing:
+	if body.name != "PlayerNara" and not body.is_in_group("player"):
 		return
 
+	is_disappearing = true
 
-	disappearing = true
+	# Tunggu sebelum platform hilang
+	await get_tree().create_timer(
+		disappear_delay, false
+	).timeout
 
+	# Platform menghilang
+	hide()
 
-	print(
-		"PLATFORM RAPUH MULAI MENGHILANG!"
-	)
+	collision.set_deferred("disabled", true)
 
+	# Tunggu sebelum muncul kembali
+	await get_tree().create_timer(
+		respawn_delay, false
+	).timeout
 
-	# Kembalikan posisi ke posisi awal
-	# Jadi tidak berhenti dalam posisi miring/goyang
-	position = original_position
+	# Tunggu jika player masih berada di area platform
+	while detection_area.has_overlapping_bodies():
+		await get_tree().create_timer(0.1, false).timeout
 
+	# Platform muncul kembali
+	show()
 
-	# =================================================
-	# MATIKAN COLLISION
-	# =================================================
+	collision.set_deferred("disabled", false)
 
-	main_collision.set_deferred(
-		"disabled",
-		true
-	)
-
-
-	detect_collision.set_deferred(
-		"disabled",
-		true
-	)
-
-
-	# =================================================
-	# FADE OUT
-	# =================================================
-
-	var tween := create_tween()
-
-
-	var target_color := modulate
-
-	target_color.a = 0.0
-
-
-	tween.tween_property(
-		self,
-		"modulate",
-		target_color,
-		fade_duration
-	)
-
-
-	# Tunggu fade selesai
-	await tween.finished
-
-
-	# Hapus platform
-	queue_free()
+	is_disappearing = false
